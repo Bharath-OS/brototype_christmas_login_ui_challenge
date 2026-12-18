@@ -156,12 +156,10 @@ a {
   top: clamp(24px, 3.6vw, 48px);
   left: clamp(24px, 3.6vw, 48px);
   z-index: 4;
-  padding: 10px 14px 12px;
-  border-radius: 14px;
-  background: rgba(11, 29, 58, 0.42);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  box-shadow: 0 8px 24px rgba(11, 29, 58, 0.18);
+  padding: 6px 4px;
+  border-radius: 0;
+  background: transparent;
+  text-shadow: 0 2px 12px rgba(11, 29, 58, 0.55);
 }
 
 .brand__wordmark {
@@ -200,37 +198,37 @@ a {
   color: rgba(234, 244, 255, 0.9);
 }
 
-/* 6. Light strings — interactive validity indicators */
+/* 6. Light strings — keep in the upper sky, clear of Santa */
 .lights {
   position: absolute;
-  top: clamp(96px, 15%, 148px);
-  left: 5%;
-  right: 16%;
+  top: clamp(72px, 11%, 110px);
+  left: 8%;
+  right: 22%;
   z-index: 3;
   display: grid;
-  gap: 14px;
+  gap: 10px;
   pointer-events: none;
+  max-width: 520px;
 }
 
 .light-string {
   width: 100%;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 2px 4px rgba(11, 29, 58, 0.25));
 }
 
 .light-string__cord {
-  stroke: #c9a56a;
-  stroke-width: 2;
+  stroke: #a8894e;
+  stroke-width: 1.8;
   stroke-linecap: round;
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
 .bulb {
-  fill: #5a4a2e;
-  stroke: #3d3320;
+  fill: #8a7340;
+  stroke: #6e5a30;
   stroke-width: 1;
-  opacity: 0.7;
+  opacity: 0.85;
   transition:
     fill var(--transition-glow),
     opacity var(--transition-glow),
@@ -734,7 +732,7 @@ a {
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
-    padding: 8px 12px 10px;
+    padding: 4px;
   }
 
   .festive-art::after {
@@ -757,10 +755,11 @@ a {
   }
 
   .lights {
-    top: 68px;
-    left: 8%;
-    right: 8%;
-    gap: 6px;
+    top: 58px;
+    left: 10%;
+    right: 10%;
+    max-width: none;
+    gap: 4px;
   }
 
   .curved-divider {
