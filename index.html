@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Brototype Christmas Student Portal login" />
+    <link rel="icon" href="data:," />
+    <title>Brototype Student Portal — Christmas Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="login-card">
+        <section class="festive-panel" aria-label="Festive Christmas illustration">
+          <div class="festive-sky" aria-hidden="true"></div>
+          <div class="magicpattern festive-art" aria-hidden="true"></div>
+
+          <div class="brand">
+            <div class="brand__wordmark" aria-label="Brototype">
+              <span class="brand__bro">BRO</span>
+              <span class="brand__totype">TOTYPE</span>
+            </div>
+            <p class="brand__tagline">Brother you never had</p>
+          </div>
+
+          <div class="lights" aria-hidden="true">
+            <svg
+              class="light-string light-string--phone"
+              viewBox="0 0 420 78"
+              preserveAspectRatio="none"
+            >
+              <path
+                class="light-string__cord"
+                d="M8 20 C 70 62, 130 6, 200 38 S 320 10, 412 46"
+                fill="none"
+              />
+              <g class="light-string__bulbs">
+                <circle class="bulb" cx="28" cy="30" r="8" />
+                <circle class="bulb" cx="78" cy="46" r="7.5" />
+                <circle class="bulb" cx="128" cy="20" r="8" />
+                <circle class="bulb" cx="178" cy="40" r="7.5" />
+                <circle class="bulb" cx="228" cy="30" r="8" />
+                <circle class="bulb" cx="278" cy="24" r="7.5" />
+                <circle class="bulb" cx="328" cy="34" r="8" />
+                <circle class="bulb" cx="378" cy="42" r="7.5" />
+              </g>
+            </svg>
+
+            <svg
+              class="light-string light-string--password"
+              viewBox="0 0 380 70"
+              preserveAspectRatio="none"
+            >
+              <path
+                class="light-string__cord"
+                d="M10 14 C 80 52, 150 8, 220 34 S 310 12, 370 40"
+                fill="none"
+              />
+              <g class="light-string__bulbs">
+                <circle class="bulb" cx="36" cy="24" r="7.5" />
+                <circle class="bulb" cx="92" cy="40" r="7" />
+                <circle class="bulb" cx="148" cy="18" r="7.5" />
+                <circle class="bulb" cx="204" cy="34" r="7" />
+                <circle class="bulb" cx="260" cy="24" r="7.5" />
+                <circle class="bulb" cx="316" cy="30" r="7" />
+                <circle class="bulb" cx="358" cy="38" r="7.5" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="snow-layer" aria-hidden="true">
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+            <span class="snow-particle"></span>
+          </div>
+
+          <svg
+            class="curved-divider"
+            viewBox="0 0 120 820"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M120 0 C 70 120, 18 220, 42 360 S 118 560, 58 700 S 90 780, 120 820 L 120 0 Z"
+            />
+          </svg>
+        </section>
+
+        <section class="form-panel">
+          <form class="login-form" action="#" method="post">
+            <header class="form-header">
+              <p class="form-header__eyebrow">Welcome to</p>
+              <h1 class="form-header__title">Student Portal</h1>
+              <p class="form-header__subtitle">
+                Access your student portal with your account details.
+              </p>
+            </header>
+
+            <div class="field">
+              <label class="field__label" for="phone">Phone Number</label>
+              <div class="phone-control">
+                <div class="phone-control__prefix" aria-hidden="true">
+                  <svg
+                    class="phone-control__flag"
+                    viewBox="0 0 24 16"
+                    width="24"
+                    height="16"
+                  >
+                    <rect width="24" height="16" rx="2" fill="#FF9933" />
+                    <rect y="5.33" width="24" height="5.34" fill="#fff" />
+                    <rect y="10.67" width="24" height="5.33" fill="#138808" />
+                    <circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.7" />
+                    <circle cx="12" cy="8" r="0.45" fill="#000080" />
+                  </svg>
+                  <span class="phone-control__code">+91</span>
+                  <span class="phone-control__caret"></span>
+                </div>
+                <span class="phone-control__divider" aria-hidden="true"></span>
+                <input
+                  id="phone"
+                  name="phone"
+                  class="phone-control__input"
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
+                  placeholder="Phone Number"
+                  required
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  title="Enter a 10-digit Indian mobile number"
+                />
+              </div>
+              <p class="field__error" id="phone-error" role="alert">
+                Santa can't find that number
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="password">Password</label>
+              <div class="password-control">
+                <input
+                  id="password"
+                  name="password"
+                  class="password-control__input"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Password"
+                  required
+                  minlength="8"
+                  title="Password must be at least 8 characters"
+                />
+                <span class="password-control__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22">
+                    <path
+                      d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="2.6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="form-meta">
+              <a class="forgot-link" href="#">Forgot password</a>
+            </div>
+
+            <button class="submit-button" type="submit">
+              <span>Log in</span>
+              <span class="submit-button__arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18">
+                  <circle cx="10" cy="10" r="9" fill="currentColor" />
+                  <path
+                    d="M8 6.5 L12.5 10 L8 13.5"
+                    fill="none"
+                    stroke="#9B1B4B"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

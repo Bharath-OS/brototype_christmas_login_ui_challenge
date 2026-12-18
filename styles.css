@@ -1,0 +1,816 @@
+/* =========================================================
+   Brototype Christmas Student Portal — Login UI
+   HTML + CSS only · Offline-ready · Responsive
+   ========================================================= */
+
+/* 1. Reset & box model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: hidden;
+  font-family:
+    "Avenir Next",
+    "Segoe UI",
+    Candara,
+    "Gill Sans",
+    sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.45;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 2. Design tokens */
+:root {
+  --midnight: #0b1d3a;
+  --frost: #eaf4ff;
+  --gold: #e0a526;
+  --berry: #9b1b4b;
+  --berry-dark: #741238;
+  --ink: #14213d;
+  --muted: #66738a;
+  --line: #d9e3f0;
+  --surface: #f8fbff;
+  --snow-shadow: #b9cbe5;
+  --focus-green: #118c52;
+  --error: #9b1b4b;
+
+  --page-bg:
+    radial-gradient(ellipse 80% 60% at 20% 10%, #d8c8ef 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 80%, #f0d6e4 0%, transparent 50%),
+    linear-gradient(160deg, #ebe4f7 0%, #e8eef8 45%, #f3e8ef 100%);
+
+  --radius-card: clamp(24px, 2.2vw, 32px);
+  --radius-control: 18px;
+  --shadow-card:
+    0 28px 80px rgba(20, 33, 61, 0.16),
+    0 8px 24px rgba(20, 33, 61, 0.08);
+
+  --transition-fast: 180ms ease;
+  --transition-glow: 360ms ease;
+}
+
+/* 3. Page shell — full-bleed, edge to edge */
+.page-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: stretch;
+  padding: 0;
+}
+
+.login-card {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 56% 44%;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+/* 4. Festive illustration panel */
+.festive-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--midnight);
+  color: var(--frost);
+}
+
+.festive-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 18% 18%, rgba(90, 120, 210, 0.35), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 70% 75%, rgba(155, 27, 75, 0.28), transparent 65%),
+    radial-gradient(circle 28% at 22% 22%, rgba(224, 165, 38, 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 50% 100%, rgba(70, 80, 140, 0.35), transparent 70%),
+    var(--midnight);
+}
+
+/* Optimized festive artwork (user-provided SVG scene) */
+.magicpattern,
+.festive-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: url("assets/festive-scene.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  pointer-events: none;
+}
+
+/* Soft veil: mute baked-in artwork lights near the top so
+   the two interactive light strings remain the clear signal */
+.festive-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(11, 29, 58, 0.72) 0%,
+      rgba(11, 29, 58, 0.45) 14%,
+      rgba(11, 29, 58, 0.12) 32%,
+      transparent 48%
+    ),
+    linear-gradient(90deg, transparent 72%, rgba(248, 251, 255, 0.1) 100%);
+}
+
+/* 5. Brand */
+.brand {
+  position: absolute;
+  top: clamp(24px, 3.6vw, 48px);
+  left: clamp(24px, 3.6vw, 48px);
+  z-index: 4;
+  padding: 6px 4px;
+  border-radius: 0;
+  background: transparent;
+  text-shadow: 0 2px 12px rgba(11, 29, 58, 0.55);
+}
+
+.brand__wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.brand__bro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  padding: 0.28em 0.34em;
+  border-radius: 8px;
+  background: var(--berry);
+  color: #fff;
+}
+
+.brand__totype {
+  margin-left: 0.06em;
+  color: var(--frost);
+  text-shadow: 0 1px 8px rgba(11, 29, 58, 0.35);
+}
+
+.brand__tagline {
+  margin-top: 8px;
+  font-size: clamp(9px, 0.85vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(234, 244, 255, 0.9);
+}
+
+/* 6. Light strings — keep in the upper sky, clear of Santa */
+.lights {
+  position: absolute;
+  top: clamp(72px, 11%, 110px);
+  left: 8%;
+  right: 22%;
+  z-index: 3;
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+  max-width: 520px;
+}
+
+.light-string {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.light-string__cord {
+  stroke: #a8894e;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.bulb {
+  fill: #8a7340;
+  stroke: #6e5a30;
+  stroke-width: 1;
+  opacity: 0.85;
+  transition:
+    fill var(--transition-glow),
+    opacity var(--transition-glow),
+    filter var(--transition-glow),
+    stroke var(--transition-glow);
+  filter: none;
+}
+
+/* Lit states driven by form field validity */
+.login-card:has(#phone:valid) .light-string--phone .bulb {
+  fill: var(--gold);
+  stroke: #f0c45a;
+  opacity: 1;
+  filter: drop-shadow(0 0 7px rgba(224, 165, 38, 0.95));
+}
+
+.login-card:has(#password:valid) .light-string--password .bulb {
+  fill: var(--gold);
+  stroke: #f0c45a;
+  opacity: 1;
+  filter: drop-shadow(0 0 7px rgba(224, 165, 38, 0.95));
+}
+
+/* 7. Curved divider */
+.curved-divider {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  width: clamp(72px, 12%, 120px);
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.curved-divider path {
+  fill: var(--surface);
+}
+
+/* 8. Snowfall */
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow-particle {
+  position: absolute;
+  top: -8%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.snow-particle:nth-child(1) {
+  left: 6%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 14s;
+  animation-delay: -2s;
+}
+.snow-particle:nth-child(2) {
+  left: 14%;
+  width: 5px;
+  height: 5px;
+  animation-duration: 17s;
+  animation-delay: -6s;
+}
+.snow-particle:nth-child(3) {
+  left: 22%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 12s;
+  animation-delay: -1s;
+}
+.snow-particle:nth-child(4) {
+  left: 30%;
+  width: 6px;
+  height: 6px;
+  animation-duration: 18s;
+  animation-delay: -9s;
+}
+.snow-particle:nth-child(5) {
+  left: 38%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 15s;
+  animation-delay: -4s;
+}
+.snow-particle:nth-child(6) {
+  left: 46%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 11s;
+  animation-delay: -7s;
+}
+.snow-particle:nth-child(7) {
+  left: 54%;
+  width: 5px;
+  height: 5px;
+  animation-duration: 16s;
+  animation-delay: -3s;
+}
+.snow-particle:nth-child(8) {
+  left: 62%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 13s;
+  animation-delay: -8s;
+}
+.snow-particle:nth-child(9) {
+  left: 70%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 19s;
+  animation-delay: -5s;
+}
+.snow-particle:nth-child(10) {
+  left: 78%;
+  width: 6px;
+  height: 6px;
+  animation-duration: 14s;
+  animation-delay: -10s;
+}
+.snow-particle:nth-child(11) {
+  left: 86%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 12s;
+  animation-delay: -1.5s;
+}
+.snow-particle:nth-child(12) {
+  left: 92%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 16s;
+  animation-delay: -11s;
+}
+.snow-particle:nth-child(13) {
+  left: 18%;
+  width: 5px;
+  height: 5px;
+  animation-duration: 20s;
+  animation-delay: -12s;
+}
+.snow-particle:nth-child(14) {
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 15s;
+  animation-delay: -0.5s;
+}
+.snow-particle:nth-child(15) {
+  left: 66%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 11s;
+  animation-delay: -14s;
+}
+.snow-particle:nth-child(16) {
+  left: 82%;
+  width: 5px;
+  height: 5px;
+  animation-duration: 17s;
+  animation-delay: -2.5s;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(18px, 110vh, 0);
+    opacity: 0.15;
+  }
+}
+
+.login-card:has(input:focus) .snow-particle {
+  animation-play-state: paused;
+}
+
+/* 9. Form panel */
+.form-panel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(32px, 5vw, 64px) clamp(28px, 4vw, 56px);
+  background: var(--surface);
+}
+
+.login-form {
+  width: 100%;
+  max-width: 450px;
+}
+
+.form-header {
+  margin-bottom: 30px;
+}
+
+.form-header__eyebrow {
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.form-header__title {
+  margin-top: 2px;
+  font-size: clamp(32px, 3.2vw, 42px);
+  font-weight: 800;
+  color: var(--berry);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.form-header__subtitle {
+  margin-top: 10px;
+  font-size: clamp(14px, 1.15vw, 15px);
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+
+/* 10. Fields */
+.field {
+  margin-bottom: 20px;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.phone-control,
+.password-control {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  background: #fff;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.phone-control:focus-within,
+.password-control:focus-within {
+  border-color: var(--focus-green);
+  box-shadow: 0 0 0 3px rgba(17, 140, 82, 0.15);
+}
+
+.phone-control__prefix {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 0 12px 0 16px;
+  min-width: 112px;
+}
+
+.phone-control__flag {
+  flex-shrink: 0;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(20, 33, 61, 0.08);
+}
+
+.phone-control__code {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.phone-control__caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--muted);
+  margin-left: 2px;
+}
+
+.phone-control__divider {
+  width: 1px;
+  height: 26px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+.phone-control__input,
+.password-control__input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  padding: 0 16px;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.phone-control__input::placeholder,
+.password-control__input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.password-control__input {
+  padding-right: 48px;
+}
+
+.password-control {
+  position: relative;
+}
+
+.password-control__icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.field__error {
+  margin-top: 7px;
+  min-height: 1.1em;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--error);
+  opacity: 0;
+  transform: translateY(-2px);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+  pointer-events: none;
+}
+
+.field:has(#phone:user-invalid) .field__error {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.form-meta {
+  display: flex;
+  justify-content: flex-end;
+  margin: -4px 0 18px;
+}
+
+.forgot-link {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--berry);
+  transition: color var(--transition-fast);
+}
+
+.forgot-link:hover {
+  color: var(--berry-dark);
+}
+
+.forgot-link:focus-visible {
+  outline: 2px solid var(--berry);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* 11. Submit button */
+.submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--berry);
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(155, 27, 75, 0.28);
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    opacity var(--transition-fast),
+    filter var(--transition-fast);
+}
+
+.submit-button__arrow {
+  display: inline-flex;
+  color: #fff;
+}
+
+.submit-button:hover {
+  background: var(--berry-dark);
+  box-shadow: 0 12px 28px rgba(116, 18, 56, 0.32);
+}
+
+.submit-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 6px 16px rgba(116, 18, 56, 0.24);
+}
+
+.submit-button:focus-visible {
+  outline: 3px solid rgba(155, 27, 75, 0.35);
+  outline-offset: 3px;
+}
+
+/* Visually disabled until both fields are valid */
+.login-form:invalid .submit-button {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: saturate(0.65);
+  box-shadow: none;
+}
+
+.login-form:invalid .submit-button:hover {
+  background: var(--berry);
+  box-shadow: none;
+  transform: none;
+}
+
+.login-form:valid .submit-button {
+  opacity: 1;
+  filter: none;
+  cursor: pointer;
+}
+
+/* 12. Responsive — tablet */
+@media (max-width: 900px) {
+  .login-card {
+    grid-template-columns: 1.05fr 1fr;
+  }
+
+  .form-panel {
+    padding: 36px 28px;
+  }
+
+  .form-header__title {
+    font-size: 34px;
+  }
+
+  .lights {
+    right: 22%;
+  }
+}
+
+/* 13. Responsive — mobile stacked */
+@media (max-width: 600px) {
+  .login-card {
+    height: auto;
+    min-height: 100svh;
+    grid-template-columns: 1fr;
+    grid-template-rows: 240px auto;
+  }
+
+  .festive-panel {
+    min-height: 240px;
+  }
+
+  .festive-art {
+    background-position: center 35%;
+    background-size: cover;
+  }
+
+  .brand {
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    padding: 4px;
+  }
+
+  .festive-art::after {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(11, 29, 58, 0.78) 0%,
+        rgba(11, 29, 58, 0.35) 28%,
+        transparent 55%
+      );
+  }
+
+  .brand__wordmark {
+    justify-content: center;
+    font-size: 21px;
+  }
+
+  .brand__tagline {
+    font-size: 9px;
+  }
+
+  .lights {
+    top: 58px;
+    left: 10%;
+    right: 10%;
+    max-width: none;
+    gap: 4px;
+  }
+
+  .curved-divider {
+    display: none;
+  }
+
+  .form-panel {
+    align-items: flex-start;
+    padding: 28px 22px calc(32px + env(safe-area-inset-bottom, 0px));
+    border-radius: 28px 28px 0 0;
+    margin-top: -28px;
+    z-index: 6;
+    box-shadow: 0 -12px 28px rgba(11, 29, 58, 0.08);
+  }
+
+  .form-header {
+    margin-bottom: 24px;
+  }
+
+  .form-header__eyebrow {
+    font-size: 22px;
+  }
+
+  .form-header__title {
+    font-size: 30px;
+  }
+
+  .form-header__subtitle {
+    font-size: 13.5px;
+  }
+
+  .phone-control,
+  .password-control,
+  .phone-control__input,
+  .password-control__input,
+  .submit-button {
+    min-height: 54px;
+  }
+
+  .phone-control,
+  .password-control,
+  .submit-button {
+    border-radius: 16px;
+  }
+
+  .snow-particle:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+/* 14. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .snow-particle {
+    animation: none;
+    opacity: 0;
+  }
+
+  .bulb,
+  .submit-button,
+  .phone-control,
+  .password-control,
+  .field__error,
+  .forgot-link {
+    transition: none;
+  }
+}
