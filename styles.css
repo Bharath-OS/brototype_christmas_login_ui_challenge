@@ -136,22 +136,6 @@ a {
   pointer-events: none;
 }
 
-/* Soft veil: mute baked-in artwork lights near the top so
-   the two interactive light strings remain the clear signal */
-.festive-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(11, 29, 58, 0.72) 0%,
-      rgba(11, 29, 58, 0.45) 14%,
-      rgba(11, 29, 58, 0.12) 32%,
-      transparent 48%
-    ),
-    linear-gradient(90deg, transparent 72%, rgba(248, 251, 255, 0.1) 100%);
-}
 
 /* 5. Brand */
 .brand {
@@ -201,61 +185,7 @@ a {
   color: rgba(234, 244, 255, 0.9);
 }
 
-/* 6. Light strings — keep in the upper sky, clear of Santa */
-.lights {
-  position: absolute;
-  top: clamp(72px, 11%, 110px);
-  left: 8%;
-  right: 22%;
-  z-index: 3;
-  display: grid;
-  gap: 10px;
-  pointer-events: none;
-  max-width: 520px;
-}
-
-.light-string {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.light-string__cord {
-  stroke: #a8894e;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  opacity: 0.85;
-}
-
-.bulb {
-  fill: #8a7340;
-  stroke: #6e5a30;
-  stroke-width: 1;
-  opacity: 0.85;
-  transition:
-    fill var(--transition-glow),
-    opacity var(--transition-glow),
-    filter var(--transition-glow),
-    stroke var(--transition-glow);
-  filter: none;
-}
-
-/* Lit states driven by form field validity */
-.login-card:has(#phone:valid) .light-string--phone .bulb {
-  fill: var(--gold);
-  stroke: #f0c45a;
-  opacity: 1;
-  filter: drop-shadow(0 0 7px rgba(224, 165, 38, 0.95));
-}
-
-.login-card:has(#password:valid) .light-string--password .bulb {
-  fill: var(--gold);
-  stroke: #f0c45a;
-  opacity: 1;
-  filter: drop-shadow(0 0 7px rgba(224, 165, 38, 0.95));
-}
-
-/* 7. Curved divider */
+/* 6. Curved divider */
 .curved-divider {
   position: absolute;
   top: 0;
@@ -691,10 +621,6 @@ a {
   .form-header__title {
     font-size: 34px;
   }
-
-  .lights {
-    right: 22%;
-  }
 }
 
 /* 13. Responsive — mobile stacked */
@@ -723,16 +649,6 @@ a {
     padding: 4px;
   }
 
-  .festive-art::after {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(11, 29, 58, 0.78) 0%,
-        rgba(11, 29, 58, 0.35) 28%,
-        transparent 55%
-      );
-  }
-
   .brand__wordmark {
     justify-content: center;
     font-size: 21px;
@@ -740,14 +656,6 @@ a {
 
   .brand__tagline {
     font-size: 9px;
-  }
-
-  .lights {
-    top: 58px;
-    left: 10%;
-    right: 10%;
-    max-width: none;
-    gap: 4px;
   }
 
   .curved-divider {
@@ -805,7 +713,6 @@ a {
     opacity: 0;
   }
 
-  .bulb,
   .submit-button,
   .phone-control,
   .password-control,

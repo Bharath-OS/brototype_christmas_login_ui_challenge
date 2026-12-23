@@ -13,7 +13,6 @@ Single-page Christmas-themed login for the Brocamp / Brototype Student Portal.
 - Desktop: festive panel left, login form right, soft S-curve divider
 - Mobile: stacked festive header + form
 - Phone (`+91`, exactly 10 digits) and password (min 8 characters)
-- Two light strings that light when each field becomes valid
 - CSS snowfall that pauses while an input is focused
 - Error copy: **Santa can't find that number** (shown after invalid interaction)
 
